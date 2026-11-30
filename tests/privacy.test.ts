@@ -47,9 +47,8 @@ describe('Privacy policy documentation', () => {
     expect(content).toContain('storage.sync');
     expect(content).toContain('storage.local');
 
-    // Contains contact placeholder
-    expect(content).toContain(
-      'Privacy Contact: TBD (owner to fill in before store submission)',
-    );
+    // Acceptance criterion: docs/privacy.md contains no TBD and lists samsonson.test@gmail.com as the privacy contact
+    expect(content).toContain('Privacy Contact: samsonson.test@gmail.com');
+    expect(content).not.toContain('TBD');
   });
 });

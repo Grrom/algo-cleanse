@@ -92,4 +92,4 @@ No user IDs, IP addresses, viewing history, or other page contents are included 
 
 If you have questions or concerns about this privacy policy or our privacy practices:
 
-- Privacy Contact: TBD (owner to fill in before store submission)
+- Privacy Contact: samsonson.test@gmail.com
