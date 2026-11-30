@@ -19,13 +19,14 @@ const migrationPath = path.resolve(
 const privacyDocPath = path.resolve(rootDir, 'docs/privacy.md');
 
 describe('deploy-worker automation & worker configuration', () => {
-  // Acceptance criterion: Deploy workflow runs only on `patterns/**`/`worker/**` changes on main (or manual), validates patterns first, and succeeds with a notice when secrets/variable are missing
-  it('Deploy workflow runs only on patterns/**/worker/** changes on main (or manual), validates patterns first, and succeeds with a notice when secrets/variable are missing', () => {
+  // Acceptance criterion: deploy-worker.yml push paths include docs/privacy.md alongside patterns/** and worker/**
+  it('Deploy workflow runs on docs/privacy.md, patterns/**, and worker/** changes on main (or manual), validates patterns first, and succeeds with a notice when secrets/variable are missing', () => {
     expect(fs.existsSync(deployWorkflowPath)).toBe(true);
     const content = fs.readFileSync(deployWorkflowPath, 'utf8');
 
     // Trigger on push to main with path filters
     expect(content).toContain('branches: [main]');
+    expect(content).toContain("- 'docs/privacy.md'");
     expect(content).toContain("- 'patterns/**'");
     expect(content).toContain("- 'worker/**'");
 

@@ -399,8 +399,8 @@ describe('Worker endpoints & acceptance criteria', () => {
     expect(mockDB.rows.length).toBe(0);
   });
 
-  // GET /privacy: docs/privacy.md as simple HTML (placeholder until store-prep)
-  it('GET /privacy returns docs/privacy.md as simple HTML', async () => {
+  // Acceptance criterion: A worker test asserts that `GET /privacy` HTML contains `samsonson.test@gmail.com`
+  it('GET /privacy returns docs/privacy.md as simple HTML containing privacy contact', async () => {
     const mockDB = createMockD1();
     const env: Env = { DB: mockDB as unknown as D1Database };
 
@@ -415,5 +415,6 @@ describe('Worker endpoints & acceptance criteria', () => {
     expect(text).toContain('<!DOCTYPE html>');
     expect(text).toContain('Privacy Policy');
     expect(text).toContain('AlgoCleanse');
+    expect(text).toContain('samsonson.test@gmail.com');
   });
 });
